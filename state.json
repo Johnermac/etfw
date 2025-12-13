@@ -1,0 +1,44 @@
+{
+  "GLDM": {
+    "symbol": "GLDM",
+    "peak_price": 86.6999984741211,
+    "peak_date": "2025-10-19T12:46:10.077154411-03:00",
+    "alerted": {}
+  },
+  "SCHD": {
+    "symbol": "SCHD",
+    "peak_price": 29.53000030517578,
+    "peak_date": "2024-11-29T12:46:09.412187761-03:00",
+    "alerted": {}
+  },
+  "SMH": {
+    "symbol": "SMH",
+    "peak_price": 374.1199951171875,
+    "peak_date": "2025-12-10T12:46:09.646837084-03:00",
+    "alerted": {}
+  },
+  "URNM": {
+    "symbol": "URNM",
+    "peak_price": 64.37999954223633,
+    "peak_date": "2025-10-26T12:46:10.282295069-03:00",
+    "alerted": {}
+  },
+  "VOO": {
+    "symbol": "VOO",
+    "peak_price": 633.8699951171875,
+    "peak_date": "2025-12-10T12:46:10.515013216-03:00",
+    "alerted": {}
+  },
+  "VXUS": {
+    "symbol": "VXUS",
+    "peak_price": 76.13000061035156,
+    "peak_date": "2025-12-10T12:46:09.186483583-03:00",
+    "alerted": {}
+  },
+  "XLE": {
+    "symbol": "XLE",
+    "peak_price": 49.0999983215332,
+    "peak_date": "2024-03-31T12:46:09.875890921-03:00",
+    "alerted": {}
+  }
+}
