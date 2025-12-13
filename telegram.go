@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"log"
 	"net/http"
 	"os"
 	"time"
@@ -12,65 +13,71 @@ import (
 )
 
 var telegramClient = &http.Client{
-    Timeout: 10 * time.Second,
+	Timeout: 10 * time.Second,
 }
 
 func SendTelegram(message string) error {
     godotenv.Load()
-    token := os.Getenv("TELEGRAM_BOT_TOKEN")
-    chatID := os.Getenv("TELEGRAM_CHAT_ID")
 
-    if token == "" || chatID == "" {
-        return fmt.Errorf("telegram env vars missing")
-    }
+	if os.Getenv("DRY_RUN") == "true" {
+		log.Printf("[DRY-RUN] %s", message)
+		return nil
+	}
+	
+	token := os.Getenv("TELEGRAM_BOT_TOKEN")
+	chatID := os.Getenv("TELEGRAM_CHAT_ID")
 
-    url := fmt.Sprintf(
-        "https://api.telegram.org/bot%s/sendMessage",
-        token,
-    )
+	if token == "" || chatID == "" {
+		return fmt.Errorf("telegram env vars missing")
+	}
 
-    payload := map[string]string{
-        "chat_id": chatID,
-        "text":    message,
-    }
+	url := fmt.Sprintf(
+		"https://api.telegram.org/bot%s/sendMessage",
+		token,
+	)
 
-    body, _ := json.Marshal(payload)
+	payload := map[string]string{
+		"chat_id": chatID,
+		"text":    message,
+	}
 
-    req, err := http.NewRequest("POST", url, bytes.NewBuffer(body))
-    if err != nil {
-        return err
-    }
+	body, _ := json.Marshal(payload)
 
-    req.Header.Set("Content-Type", "application/json")
+	req, err := http.NewRequest("POST", url, bytes.NewBuffer(body))
+	if err != nil {
+		return err
+	}
 
-    resp, err := telegramClient.Do(req)
-    if err != nil {
-        return err
-    }
-    defer resp.Body.Close()
+	req.Header.Set("Content-Type", "application/json")
 
-    if resp.StatusCode != 200 {
-        return fmt.Errorf("telegram bad status: %d", resp.StatusCode)
-    }
+	resp, err := telegramClient.Do(req)
+	if err != nil {
+		return err
+	}
+	defer resp.Body.Close()
 
-    return nil
+	if resp.StatusCode != 200 {
+		return fmt.Errorf("telegram bad status: %d", resp.StatusCode)
+	}
+
+	return nil
 }
 
 func FormatAlert(
-    symbol string,
-    threshold float64,
-    price float64,
-    peak float64,
+	symbol string,
+	threshold float64,
+	price float64,
+	peak float64,
 ) string {
 
-    return fmt.Sprintf(
-        "%s drawdown alert\n"+
-            "Threshold: %.0f%%\n"+
-            "Current: %.2f\n"+
-            "Peak: %.2f",
-        symbol,
-        threshold,
-        price,
-        peak,
-    )
+	return fmt.Sprintf(
+		"%s drawdown alert\n"+
+			"Threshold: %.0f%%\n"+
+			"Current: %.2f\n"+
+			"Peak: %.2f",
+		symbol,
+		threshold,
+		price,
+		peak,
+	)
 }
