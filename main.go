@@ -38,7 +38,26 @@ func main() {
             s.PeakPrice = price
             s.PeakDate = time.Now()
             s.Alerted = make(map[string]bool)
+            continue
         }
+
+        drawdown := Drawdown(price, s.PeakPrice)
+
+        crossed := CheckThresholds(drawdown, Thresholds[symbol], s.Alerted)
+
+        for _, t := range crossed {
+            key := ThresholdKey(t)
+            s.Alerted[key] = true
+
+            log.Printf(
+                "%s threshold hit: %.1f%% from peak (price %.2f, peak %.2f)",
+                symbol,
+                t,
+                price,
+                s.PeakPrice,
+            )
+        }
+
     }
 
     if failures == len(Thresholds) {
