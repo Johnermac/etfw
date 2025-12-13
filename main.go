@@ -49,14 +49,18 @@ func main() {
             key := ThresholdKey(t)
             s.Alerted[key] = true
 
-            log.Printf(
-                "%s threshold hit: %.1f%% from peak (price %.2f, peak %.2f)",
+            msg := FormatAlert(
                 symbol,
                 t,
                 price,
                 s.PeakPrice,
             )
+
+            if err := SendTelegram(msg); err != nil {
+                log.Fatal(err)
+            }
         }
+
 
     }
 
